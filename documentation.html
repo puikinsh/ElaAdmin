@@ -467,7 +467,7 @@
   </head>
 
   <body>
-    <button class="mobile-toggle" onclick="toggleSidebar()">
+    <button class="mobile-toggle" aria-label="Toggle menu" onclick="toggleSidebar()">
       <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path
           stroke-linecap="round"
@@ -981,22 +981,22 @@ npm run dev
 &lt;!doctype html&gt;
 &lt;html lang="en"&gt;
   &lt;head&gt;
-    {{> head title="My New Page"}}
+    &#123;&#123;> head title="My New Page"}}
   &lt;/head&gt;
   &lt;body&gt;
     &lt;div class="wrapper"&gt;
-      {{> sidebar-ela}}
+      &#123;&#123;> sidebar-ela}}
       &lt;div class="main-content"&gt;
-        {{> header-ela}}
+        &#123;&#123;> header-ela}}
         &lt;main class="content"&gt;
           &lt;div class="container-fluid"&gt;
             &lt;!-- Your content here --&gt;
           &lt;/div&gt;
         &lt;/main&gt;
-        {{> footer}}
+        &#123;&#123;> footer}}
       &lt;/div&gt;
     &lt;/div&gt;
-    {{> scripts}}
+    &#123;&#123;> scripts}}
   &lt;/body&gt;
 &lt;/html&gt;</pre>
           </div>

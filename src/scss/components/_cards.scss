@@ -200,8 +200,10 @@
   .chart-legend {
     display: flex;
     justify-content: center;
-    gap: 1.5rem;
-    padding: 1rem;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+    font-size: 0.875rem;
+    padding: 1rem 0;
     border-top: 1px solid rgba(0, 0, 0, 0.05);
 
     .legend-item {
@@ -219,6 +221,35 @@
         font-size: 0.875rem;
         color: $secondary;
       }
+    }
+  }
+}
+
+#sales-report {
+  scroll-margin-top: 76px;
+}
+
+@media (max-width: 575.98px) {
+  .stat-card {
+    .card-body {
+      padding: 16px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .stat-icon {
+      top: auto;
+      bottom: 8px;
+      right: 12px;
+      transform: none;
+      font-size: 24px;
     }
   }
 }

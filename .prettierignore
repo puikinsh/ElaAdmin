@@ -15,3 +15,7 @@ package-lock.json
 *.min.js
 *.min.css
 images/
+browser-tests/
+
+# Shared UI assets, generated from the same sources for all nine templates.
+public/native-ui/

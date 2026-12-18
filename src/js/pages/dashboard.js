@@ -1,3 +1,4 @@
+import { months as labels, sales, revenue } from './sales-data.js';
 import Chart from 'chart.js/auto';
 import { formatNumber, formatCurrency } from '../main.js';
 
@@ -7,9 +8,19 @@ import { formatNumber, formatCurrency } from '../main.js';
 function initializeDashboard() {
   // Initialize dashboard components
 
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    Chart.defaults.animation = false;
+  // Read the active palette when drawing axes and legend text.
+  function syncChartColors() {
+    Chart.defaults.color = getComputedStyle(document.body).color;
+    for (const chart of Object.values(Chart.instances)) chart.update('none');
+  }
+  syncChartColors();
+  const observer = new MutationObserver(syncChartColors);
+  observer.observe(document.documentElement, { attributeFilter: ['data-bs-theme'] });
   initializeSalesChart();
   initializeTrafficChart();
-  initializeCounters();
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) initializeCounters();
 }
 
 // Run now if DOM is already loaded, otherwise wait
@@ -35,16 +46,14 @@ function initializeSalesChart() {
     existingChart.destroy();
   }
 
-  new Chart(ctx, {
+  const chart = new Chart(ctx, {
     type: 'line',
     data: {
-      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      labels,
       datasets: [
         {
           label: 'Sales',
-          data: [
-            12500, 15000, 14500, 18200, 19500, 22100, 24500, 23500, 25000, 26500, 27800, 29000,
-          ],
+          data: sales,
           borderColor: '#03a9f3',
           backgroundColor: 'rgba(3, 169, 243, 0.1)',
           borderWidth: 2,
@@ -53,7 +62,7 @@ function initializeSalesChart() {
         },
         {
           label: 'Revenue',
-          data: [8500, 10200, 9800, 12500, 13200, 15100, 16800, 16200, 17500, 18200, 19100, 20000],
+          data: revenue,
           borderColor: '#00c292',
           backgroundColor: 'rgba(0, 194, 146, 0.1)',
           borderWidth: 2,
@@ -63,6 +72,13 @@ function initializeSalesChart() {
       ],
     },
     options: {
+      onClick(_event, points) {
+        if (!points.length) return;
+        const point = months.length - Number(period.value) + points[0].index;
+        location.assign(
+          `index.html?${new URLSearchParams({ tool: 'report', scope: period.value, point })}`
+        );
+      },
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
@@ -110,6 +126,115 @@ function initializeSalesChart() {
       },
     },
   });
+
+  const period = document.getElementById('sales-period');
+  const summary = document.getElementById('sales-summary');
+  if (!period || !summary) return;
+  const months = [...chart.data.labels];
+  const series = chart.data.datasets.map(item => [...item.data]);
+
+  const requested = new URLSearchParams(location.search);
+  let monthIndex = Number(requested.get('month')) - 1;
+  if (!Number.isInteger(monthIndex) || monthIndex >= months.length || monthIndex < 0)
+    monthIndex = -1;
+  function updatePeriod() {
+    const count = Number(period.value);
+    const lang = document.documentElement.lang;
+    const date = new Intl.DateTimeFormat(lang, { month: 'short' });
+    const labels = months
+      .map((month, i) => (lang === 'en' ? month : date.format(new Date(2026, i, 1))))
+      .slice(-count);
+    const names = {
+      en: ['Sales', 'Revenue'],
+      es: ['Ventas', 'Ingresos'],
+      ar: ['المبيعات', 'الإيرادات'],
+    };
+    const currency = new Intl.NumberFormat(lang, { style: 'currency', currency: 'USD' });
+    chart.data.labels = labels;
+    const totals = chart.data.datasets.map((item, index) => {
+      item.label = (names[lang] || names.en)[index];
+      item.data = series[index].slice(-count);
+      return `${item.label} ${currency.format(item.data.reduce((sum, amount) => sum + amount, 0))}`;
+    });
+    summary.textContent = [`${labels[0]}–${labels.at(-1)}`, ...totals].join(' · ');
+    if (monthIndex >= 0) {
+      const index = monthIndex - months.length + count;
+      chart.setActiveElements(series.map((_, datasetIndex) => ({ datasetIndex, index })));
+      summary.textContent = [
+        labels[index],
+        ...series.map(
+          (values, i) => `${chart.data.datasets[i].label} ${currency.format(values[monthIndex])}`
+        ),
+      ].join(' · ');
+    }
+    chart.update();
+  }
+
+  const periodKey = 'elaadmin.sales-period.v1';
+  const rows = months.map((month, i) => ({ month, sales: series[0][i], revenue: series[1][i] }));
+  function publish() {
+    try {
+      localStorage.setItem(periodKey, period.value);
+      localStorage.setItem('elaadmin.dashboard.v1', JSON.stringify({ filter: period.value, rows }));
+    } catch {
+      // The report and CSV export also work without storage.
+    }
+  }
+
+  function restore() {
+    try {
+      const value = localStorage.getItem(periodKey);
+      period.value = ['12', '6', '3'].includes(value) ? value : '12';
+    } catch {
+      // Use the current selection.
+    }
+    if (monthIndex >= 0) period.value = '12';
+    updatePeriod();
+  }
+
+  window.addEventListener('legacychange', updatePeriod);
+  period.addEventListener('change', () => {
+    monthIndex = -1;
+    chart.setActiveElements([]);
+    updatePeriod();
+    publish();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restore();
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === periodKey || event.key === null) restore();
+  });
+  restore();
+  if (monthIndex < 0) publish();
+  period.disabled = false;
+  const target =
+    monthIndex >= 0 ? summary : document.getElementById(`product-${requested.get('product')}`);
+  if (target) {
+    target.tabIndex = -1;
+    const highlight = monthIndex >= 0 ? 'fw-bold' : 'table-active';
+    target.classList.add(highlight);
+    target.addEventListener('blur', () => target.classList.remove(highlight), { once: true });
+    requestAnimationFrame(() => {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'center' });
+    });
+  }
+  document.getElementById('sales-download')?.addEventListener('click', () => {
+    const { labels, datasets } = chart.data;
+    const rows = labels.map((month, i) => [month, ...datasets.map(item => item.data[i])]);
+    rows.unshift([
+      { es: 'Mes', ar: 'الشهر' }[document.documentElement.lang] || 'Month',
+      ...datasets.map(item => item.label),
+    ]);
+    const csv = rows.map(row => row.join(',')).join('\r\n');
+    const href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = href;
+    link.download = `sales-${period.value}-months.csv`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(href), 1000);
+  });
 }
 
 // Initialize traffic chart
@@ -128,7 +253,7 @@ function initializeTrafficChart() {
     existingChart.destroy();
   }
 
-  new Chart(ctx, {
+  const chart = new Chart(ctx, {
     type: 'doughnut',
     data: {
       labels: ['Direct', 'Social', 'Referral', 'Organic', 'Email'],
@@ -158,6 +283,20 @@ function initializeTrafficChart() {
       cutout: '70%',
     },
   });
+
+  const legend = document.getElementById('traffic-legend');
+  if (!legend) return;
+  const channels = chart.data.datasets[0];
+  const items = chart.data.labels.map((name, i) => {
+    const item = document.createElement('span');
+    item.className = 'legend-item';
+    const swatch = document.createElement('span');
+    swatch.className = 'legend-color';
+    swatch.style.backgroundColor = channels.backgroundColor[i];
+    item.append(swatch, `${name} ${channels.data[i]}%`);
+    return item;
+  });
+  legend.replaceChildren(...items);
 }
 
 // Initialize animated counters
@@ -204,7 +343,7 @@ function animateCounter(element) {
       clearInterval(timer);
     }
 
-    const displayValue = Math.floor(current);
+    const displayValue = isPercentage ? current : Math.floor(current);
     if (isPercentage) {
       element.innerText = `${displayValue.toFixed(1)}%`;
     } else if (isCurrency) {
@@ -213,39 +352,4 @@ function animateCounter(element) {
       element.innerText = formatNumber(displayValue);
     }
   }, 16);
-}
-
-// Real-time data simulation
-setInterval(() => {
-  updateRandomStat();
-}, 5000);
-
-function updateRandomStat() {
-  const stats = document.querySelectorAll('.stat-value');
-  if (stats.length === 0) return;
-
-  const randomStat = stats[Math.floor(Math.random() * stats.length)];
-  const text = randomStat.innerText;
-  const isPercentage = text.includes('%');
-  const isCurrency = text.includes('$');
-
-  let value = parseFloat(text.replace(/[^0-9.]/g, ''));
-  const change = (Math.random() - 0.5) * 0.1 * value;
-  value += change;
-
-  if (isPercentage) {
-    randomStat.innerText = `${value.toFixed(1)}%`;
-  } else if (isCurrency) {
-    randomStat.innerText = formatCurrency(Math.floor(value));
-  } else {
-    randomStat.innerText = formatNumber(Math.floor(value));
-  }
-
-  // Update change indicator
-  const changeElement = randomStat.parentElement.querySelector('.stat-change');
-  if (changeElement) {
-    const isPositive = change > 0;
-    changeElement.className = `stat-change ${isPositive ? 'positive' : 'negative'}`;
-    changeElement.innerHTML = `<i class="fa-solid fa-arrow-${isPositive ? 'up' : 'down'}"></i> ${Math.abs((change / value) * 100).toFixed(1)}%`;
-  }
 }

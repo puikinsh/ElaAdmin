@@ -26,6 +26,7 @@
 
 // Mobile Layout Override - MUST BE LAST
 @use 'components/mobile-layout';
+@use 'components/header-tools';
 
 // Smooth dropdown animations - prevent jumping
 
@@ -289,7 +290,8 @@ body {
 
 .main-content {
   flex: 1;
-  transition: $transition-base;
+  min-width: 0;
+  transition: margin-left 0.3s ease;
   display: flex;
   flex-direction: column;
   // margin-left is now handled in sidebar.scss
@@ -297,7 +299,6 @@ body {
 
 .content {
   padding: $content-padding;
-  padding-top: $header-height + $content-padding;
   flex: 1 0 auto;
 }
 

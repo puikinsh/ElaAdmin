@@ -1,3 +1,5 @@
+import { enableSorting } from './tables-data.js';
+
 // Tables page specific functionality (DataTables 3 + Buttons 4)
 import DataTable from 'datatables.net-bs5';
 import 'datatables.net-responsive-bs5';
@@ -74,6 +76,11 @@ const exportButtons = [
 
 export async function initializeTablesPage() {
   // Basic DataTable
+  document
+    .querySelectorAll('main table.table:not(.datatable, #dataTable, #exportTable)')
+    .forEach(table => {
+      enableSorting(table, sorted => table.tBodies[0].replaceChildren(...sorted));
+    });
   const basicTable = document.getElementById('dataTable');
   if (basicTable) {
     new DataTable(basicTable, baseConfig);

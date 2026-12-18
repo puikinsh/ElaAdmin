@@ -194,3 +194,33 @@
     position: relative !important;
   }
 }
+
+@media (max-width: 575.98px) {
+  .store-header {
+    padding-inline: 8px !important;
+
+    > div {
+      gap: 2px !important;
+    }
+
+    a[aria-label='ElaAdmin home'] {
+      margin-right: 0 !important;
+    }
+
+    #search-box .search-container {
+      position: fixed !important;
+      inset: 56px 10px auto !important;
+      width: auto !important;
+    }
+
+    .dropdown-menu {
+      max-width: calc(100vw - 20px);
+    }
+  }
+}
+
+@media (max-width: 374.98px) {
+  .store-header a[aria-label='ElaAdmin home'] span {
+    display: none;
+  }
+}

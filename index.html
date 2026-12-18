@@ -11,10 +11,21 @@
         {{> header-ela}}
 
         <main class="content">
+          <div class="d-flex flex-wrap gap-3 align-items-center justify-content-between mb-4">
+            <h1 class="h4 mb-0">Store overview</h1>
+            <nav class="d-flex gap-2 flex-wrap" aria-label="Dashboard tools" data-page-tools>
+              <a class="btn btn-outline-secondary" href="index.html?tool=analyst"
+                ><i class="fa-solid fa-chart-line me-1" aria-hidden="true"></i>Sales analyst</a
+              >
+              <a class="btn btn-primary" href="index.html?tool=customize"
+                ><i class="fa-solid fa-sliders me-1" aria-hidden="true"></i>Customize</a
+              >
+            </nav>
+          </div>
           <!-- Dashboard Stats -->
-          <div class="row g-4 mb-4">
-            <div class="col-xl-3 col-lg-6">
-              <div class="card stat-card bg-flat-color-1">
+          <div class="row g-3 g-lg-4 mb-4" data-widget-title="Store metrics">
+            <div class="col-xl-3 col-6">
+              <div class="card stat-card h-100 mb-0 bg-flat-color-1">
                 <div class="card-body">
                   <div class="stat-icon color-white">
                     <i class="fa-solid fa-dollar-sign"></i>
@@ -28,8 +39,8 @@
               </div>
             </div>
 
-            <div class="col-xl-3 col-lg-6">
-              <div class="card stat-card bg-flat-color-2">
+            <div class="col-xl-3 col-6">
+              <div class="card stat-card h-100 mb-0 bg-flat-color-2">
                 <div class="card-body">
                   <div class="stat-icon color-white">
                     <i class="fa-solid fa-shopping-cart"></i>
@@ -43,8 +54,8 @@
               </div>
             </div>
 
-            <div class="col-xl-3 col-lg-6">
-              <div class="card stat-card bg-flat-color-3">
+            <div class="col-xl-3 col-6">
+              <div class="card stat-card h-100 mb-0 bg-flat-color-3">
                 <div class="card-body">
                   <div class="stat-icon color-white">
                     <i class="fa-solid fa-users"></i>
@@ -58,8 +69,8 @@
               </div>
             </div>
 
-            <div class="col-xl-3 col-lg-6">
-              <div class="card stat-card bg-flat-color-4">
+            <div class="col-xl-3 col-6">
+              <div class="card stat-card h-100 mb-0 bg-flat-color-4">
                 <div class="card-body">
                   <div class="stat-icon color-white">
                     <i class="fa-solid fa-chart-line"></i>
@@ -75,20 +86,41 @@
           </div>
 
           <!-- Charts Row -->
-          <div class="row g-4 mb-4">
+          <div class="row g-4 mb-4" data-widget-title="Sales and traffic">
             <div class="col-xl-8">
-              <div class="card chart-card h-100">
-                <div class="card-header d-flex align-items-center">
+              <div class="card chart-card h-100" id="sales-report">
+                <div class="card-header d-flex flex-wrap gap-2 align-items-center">
                   <h5 class="card-title mb-0">Sales Overview</h5>
                   <div class="card-actions ms-auto">
-                    <button class="btn btn-sm btn-outline-secondary">
-                      <i class="fa-solid fa-download"></i>
+                    <select
+                      class="form-select form-select-sm w-auto"
+                      aria-label="Sales period"
+                      id="sales-period"
+                      disabled
+                    >
+                      <option value="12">Full year</option>
+                      <option value="6">Last 6 months</option>
+                      <option value="3">Last 3 months</option>
+                    </select>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1"
+                      id="sales-download"
+                      aria-label="Download sales CSV"
+                    >
+                      <i class="fa-solid fa-download" aria-hidden="true"></i> CSV
                     </button>
                   </div>
                 </div>
                 <div class="card-body">
-                  <div class="chart-container" style="height: 350px">
-                    <canvas id="sales-chart"></canvas>
+                  <p class="small text-muted" role="status" id="sales-summary"></p>
+                  <div class="chart-container" style="height: 320px">
+                    <canvas
+                      id="sales-chart"
+                      role="img"
+                      aria-label="Monthly sales and revenue"
+                      aria-describedby="sales-summary"
+                    ></canvas>
                   </div>
                 </div>
               </div>
@@ -101,29 +133,21 @@
                 </div>
                 <div class="card-body d-flex flex-column">
                   <div class="chart-container" style="height: 250px">
-                    <canvas id="doughnut-chart"></canvas>
+                    <canvas
+                      id="doughnut-chart"
+                      role="img"
+                      aria-label="Traffic by channel"
+                      aria-describedby="traffic-legend"
+                    ></canvas>
                   </div>
-                  <div class="chart-legend mt-auto">
-                    <div class="legend-item">
-                      <span class="legend-color" style="background: #007bff"></span>
-                      <span class="legend-label">Direct</span>
-                    </div>
-                    <div class="legend-item">
-                      <span class="legend-color" style="background: #28a745"></span>
-                      <span class="legend-label">Social</span>
-                    </div>
-                    <div class="legend-item">
-                      <span class="legend-color" style="background: #ffc107"></span>
-                      <span class="legend-label">Referral</span>
-                    </div>
-                  </div>
+                  <div class="chart-legend mt-auto" id="traffic-legend"></div>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- Activity and Tasks Row -->
-          <div class="row g-4">
+          <div class="row g-4" data-widget-title="Activity and products">
             <div class="col-xl-6">
               <div class="card activity-card">
                 <div class="card-header">
@@ -194,7 +218,7 @@
                         </tr>
                       </thead>
                       <tbody>
-                        <tr>
+                        <tr id="product-premium-widget" tabindex="-1">
                           <td>
                             <div class="d-flex align-items-center">
                               <div
@@ -214,7 +238,7 @@
                           <td>$12,250</td>
                           <td><span class="badge bg-success">In Stock</span></td>
                         </tr>
-                        <tr>
+                        <tr id="product-standard-package" tabindex="-1">
                           <td>
                             <div class="d-flex align-items-center">
                               <div
@@ -234,7 +258,7 @@
                           <td>$9,450</td>
                           <td><span class="badge bg-success">In Stock</span></td>
                         </tr>
-                        <tr>
+                        <tr id="product-basic-module" tabindex="-1">
                           <td>
                             <div class="d-flex align-items-center">
                               <div
@@ -254,7 +278,7 @@
                           <td>$4,680</td>
                           <td><span class="badge bg-warning">Low Stock</span></td>
                         </tr>
-                        <tr>
+                        <tr id="product-pro-bundle" tabindex="-1">
                           <td>
                             <div class="d-flex align-items-center">
                               <div

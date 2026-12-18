@@ -42,6 +42,7 @@
                         type="text"
                         class="form-control"
                         id="companyName"
+                        required
                         placeholder="Enter your company name"
                       />
                     </div>
@@ -51,6 +52,7 @@
                         type="email"
                         class="form-control"
                         id="emailInput"
+                        required
                         placeholder="Enter email"
                       />
                       <small class="form-text text-muted"
@@ -334,7 +336,12 @@
                     <div class="mb-3">
                       <label class="form-label">With Button</label>
                       <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Search for..." />
+                        <input
+                          type="text"
+                          class="form-control"
+                          data-section-search
+                          placeholder="Search for..."
+                        />
                         <button class="btn bg-flat-color-3 text-white" type="button">Search</button>
                       </div>
                     </div>
@@ -350,9 +357,21 @@
                           Dropdown
                         </button>
                         <ul class="dropdown-menu">
-                          <li><a class="dropdown-item" href="#">Action</a></li>
-                          <li><a class="dropdown-item" href="#">Another action</a></li>
-                          <li><a class="dropdown-item" href="#">Something else here</a></li>
+                          <li>
+                            <button type="button" class="dropdown-item" data-text-action="upper">
+                              Uppercase
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" class="dropdown-item" data-text-action="lower">
+                              Lowercase
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" class="dropdown-item" data-text-action="clear">
+                              Clear
+                            </button>
+                          </li>
                         </ul>
                         <input type="text" class="form-control" />
                       </div>
