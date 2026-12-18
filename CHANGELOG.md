@@ -5,7 +5,16 @@ All notable changes to the ElaAdmin Dashboard Template will be documented in thi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [4.1.0] - 2026-12-18
+
+- Add Revenue comparison to the existing menu, linked to local sample records.
+- Expand the page builder to 33 components, editable project files, 24 blocks and interactive HTML downloads.
+- Connect board deadlines, reminders, inbox drafts, bulk archive, team chat, notifications and invoice previews.
+- Add the **Sales performance** report with filters, CSV export and an offline analyst that links to the underlying records.
+- Change the sales reporting period and export the visible figures as CSV.
+- Add a [dashboard builder and page templates](DASHBOARD.md) inside ElaAdmin. Reorder and hide existing sections, save layouts locally and export reusable HTML.
+- Add dark mode, Spanish and Arabic display preferences, responsive table actions and browser regression coverage.
+- Refresh dependencies and document the static and source editions separately.
 
 ## [4.0.1] - 2026-11-16
 

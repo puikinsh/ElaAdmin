@@ -4,14 +4,21 @@ import prettier from 'eslint-config-prettier';
 
 export default [
   {
-    ignores: ['dist/**', 'node_modules/**', 'coverage/**', 'build/**', '**/*.min.js'],
+    ignores: [
+      'dist/**',
+      'browser-tests/**',
+      'node_modules/**',
+      'coverage/**',
+      'build/**',
+      '**/*.min.js',
+    ],
   },
 
   js.configs.recommended,
 
   // Browser source
   {
-    files: ['src/**/*.js'],
+    files: ['src/**/*.js', 'public/native-ui/**/*.{js,mjs}'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',

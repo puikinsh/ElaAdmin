@@ -73,7 +73,12 @@
                     <div class="mb-3">
                       <label class="form-label">With Button</label>
                       <div class="input-group">
-                        <input type="text" class="form-control" placeholder="Search for..." />
+                        <input
+                          type="text"
+                          class="form-control"
+                          data-section-search
+                          placeholder="Search for..."
+                        />
                         <button class="btn btn-outline-secondary" type="button">
                           <i class="fa fa-search"></i> Search
                         </button>
@@ -91,9 +96,21 @@
                           Action
                         </button>
                         <ul class="dropdown-menu">
-                          <li><a class="dropdown-item" href="#">Action</a></li>
-                          <li><a class="dropdown-item" href="#">Another action</a></li>
-                          <li><a class="dropdown-item" href="#">Something else here</a></li>
+                          <li>
+                            <button type="button" class="dropdown-item" data-text-action="upper">
+                              Uppercase
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" class="dropdown-item" data-text-action="lower">
+                              Lowercase
+                            </button>
+                          </li>
+                          <li>
+                            <button type="button" class="dropdown-item" data-text-action="clear">
+                              Clear
+                            </button>
+                          </li>
                         </ul>
                         <input type="text" class="form-control" />
                       </div>
@@ -678,25 +695,5 @@
     </div>
 
     {{> scripts}}
-    <script>
-      // Form validation script
-      (function () {
-        'use strict';
-        const forms = document.querySelectorAll('.needs-validation');
-        Array.from(forms).forEach(form => {
-          form.addEventListener(
-            'submit',
-            event => {
-              if (!form.checkValidity()) {
-                event.preventDefault();
-                event.stopPropagation();
-              }
-              form.classList.add('was-validated');
-            },
-            false
-          );
-        });
-      })();
-    </script>
   </body>
 </html>

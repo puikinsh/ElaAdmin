@@ -1,6 +1,13 @@
 // Chart.js v4.5 page functionality
 import Chart from 'chart.js/auto';
 
+function applyChartTheme() {
+  Chart.defaults.color = getComputedStyle(document.body).color;
+  for (const chart of Object.values(Chart.instances)) chart.update('none');
+}
+applyChartTheme();
+window.addEventListener('legacychange', applyChartTheme);
+
 // Initialize tracking variable at module level
 let chartsInitialized = false;
 

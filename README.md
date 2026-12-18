@@ -1,8 +1,16 @@
 # ElaAdmin - Modern Bootstrap 5 Admin Dashboard Template
 
-**Version 4.0.1** | Released: 2026-11-16
+**Version 4.1.0** · December 18, 2026
 
 **ElaAdmin** is a fully responsive, modern Bootstrap 5 Admin Dashboard Template built with Vite for optimal performance. It provides a comprehensive collection of ready-to-use components, utilities, custom pages, charts, dashboard variations, and useful widgets. This template has been completely modernized from the ground up, removing all jQuery dependencies and implementing modern ES6+ JavaScript patterns.
+
+## Try the ElaAdmin dashboard
+
+Change the sales reporting period and export the visible figures as CSV. Open **Sales performance** in Reports and select **Ask analyst** to explore the sample data.
+
+**[ElaAdmin 4.1.0](https://github.com/puikinsh/ElaAdmin/releases/tag/v4.1.0)** · [Try Revenue comparison](https://preview.colorlib.com/theme/elaadmin/index.html?tool=focus) · [33 components](https://elaadmin.colorlib.com/components/) · [Page builder](https://preview.colorlib.com/theme/elaadmin/index.html?tool=templates) · [Guides](https://elaadmin.colorlib.com/docs/)
+
+The [dashboard guide](DASHBOARD.md) covers local setup, rearranging dashboard sections, exporting HTML and running the browser tests.
 
 ## Live Preview
 
@@ -10,7 +18,7 @@
 
 ![ElaAdmin admin dashboard template preview](elaadmin-dashboard-template.png)
 
-### Demo Site: [View Live Demo](https://colorlib.com/polygon/elaadmin/index.html)
+### Demo Site: [View Live Demo](https://preview.colorlib.com/theme/elaadmin/index.html)
 
 ## Table of Contents
 
@@ -448,7 +456,7 @@ Created and maintained by [Colorlib](https://colorlib.com)
 
 For support, issues, or questions:
 
-1. Check the [documentation](https://colorlib.com/polygon/elaadmin/index.html)
+1. Check the [documentation](https://preview.colorlib.com/theme/elaadmin/index.html)
 2. Search [existing issues](https://github.com/your-repo/elaadmin/issues)
 3. Create a [new issue](https://github.com/your-repo/elaadmin/issues/new)
 

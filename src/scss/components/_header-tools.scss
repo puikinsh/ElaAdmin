@@ -1,0 +1,143 @@
+// Dashboard preferences and header menus
+.feed-count {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 17px;
+  padding: 2px 4px;
+  border-radius: 12px;
+  font: 600 11px/1.2 system-ui;
+  color: #fff;
+  background: #b82a43;
+}
+
+[data-feed] [data-read-id] {
+  border-inline-start: 3px solid transparent;
+
+  &.is-unread {
+    border-inline-start-color: var(--desk-accent, var(--bs-primary));
+    background: var(--bs-tertiary-bg);
+  }
+
+  &:hover,
+  &:focus {
+    background: var(--bs-secondary-bg);
+    color: var(--bs-body-color);
+  }
+}
+
+.page-results {
+  max-height: min(45dvh, 23rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+:root[data-accent] {
+  .btn-primary {
+    --bs-btn-bg: var(--desk-accent);
+    --bs-btn-border-color: var(--desk-accent);
+    --bs-btn-color: var(--desk-ink);
+    --bs-btn-hover-bg: var(--desk-accent);
+    --bs-btn-hover-color: var(--desk-ink);
+    --bs-btn-hover-border-color: currentcolor;
+  }
+}
+
+[data-bs-theme='dark'] {
+  color-scheme: dark;
+
+  .btn-outline-secondary {
+    color: var(--bs-body-color) !important;
+    border-color: var(--bs-secondary-color);
+  }
+  .card.stat-card[class*='bg-flat-color'] {
+    background-image: linear-gradient(rgb(0 0 0 / 35%), rgb(0 0 0 / 35%));
+  }
+
+  body,
+  .main-content,
+  .dashboard-main-wrapper,
+  .dashboard-wrapper {
+    background-color: var(--bs-tertiary-bg);
+    color: var(--bs-body-color);
+  }
+
+  .card:not([class*='bg-']),
+  .dropdown-menu,
+  .dropdown-header,
+  .footer,
+  .table:not(.table-dark) :is(tbody, tr, td),
+  .bg-white,
+  .bg-light:not(.text-dark) {
+    background-color: var(--bs-body-bg) !important;
+    color: var(--bs-body-color);
+    border-color: var(--bs-border-color);
+  }
+
+  .card .card-header,
+  .card .card-footer {
+    border-color: var(--bs-border-color);
+  }
+
+  .card:not([class*='bg-']) :is(.card-title, h1, h2, h3, h4, h5, h6, .h2),
+  .pageheader-title,
+  .pageheader-text,
+  .dropdown-header h6 {
+    color: var(--bs-body-color);
+  }
+}
+
+.store-header {
+  .search-container {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 340px;
+    z-index: 1040;
+  }
+
+  .dropdown-menu {
+    max-height: min(32rem, calc(100dvh - 80px));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+[data-bs-theme='dark'] {
+  .store-header {
+    background: var(--bs-body-bg) !important;
+    border-color: var(--bs-border-color) !important;
+
+    button:not(.btn-primary),
+    a[aria-label='ElaAdmin home'] span,
+    .dropdown-header h6,
+    .dropdown-menu .dropdown-item {
+      color: var(--bs-body-color) !important;
+    }
+  }
+
+  .main-content .content {
+    background: var(--bs-tertiary-bg);
+  }
+  .card.stat-card[class*='bg-flat-color'] {
+    color: #fff;
+  }
+}
+
+.store-header .dropdown-menu[data-feed] [data-read-id].is-unread {
+  border-inline-start: 3px solid var(--desk-accent, var(--bs-primary)) !important;
+}
+
+:root[data-accent] .btn-primary {
+  background: var(--desk-accent);
+  color: var(--desk-ink) !important;
+}
+
+@media (max-width: 575.98px) {
+  .store-header .dropdown-menu.show {
+    position: fixed !important;
+    inset: 62px 10px auto auto !important;
+    transform: none !important;
+    max-width: calc(100vw - 20px);
+  }
+}

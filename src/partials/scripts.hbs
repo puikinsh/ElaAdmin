@@ -11,7 +11,7 @@
     'forms-basic': () => import('/src/js/pages/forms.js').then(m => m.initializeFormsPage()),
     'forms-advanced': () => import('/src/js/pages/forms.js').then(m => m.initializeFormsPage()),
     'tables-basic': () => import('/src/js/pages/tables.js').then(m => m.initializeTablesPage()),
-    'tables-data': () => import('/src/js/pages/tables-data.js'),
+    'tables-data': () => import('/src/js/pages/tables-data.js').then(m => m.initializeDataTables()),
     'ui-sweetalert': () => import('/src/js/pages/ui-sweetalert.js'),
   };
 
